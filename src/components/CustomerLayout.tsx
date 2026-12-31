@@ -112,7 +112,7 @@ export const CustomerLayout: React.FC<Props> = ({ children }) => {
 
         {/* Mobile slide-down nav */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-white/50 bg-[#FBFAF6]/75 backdrop-blur-2xl backdrop-saturate-180 px-4 py-4 space-y-2 animate-fade-up">
+          <div className="md:hidden border-t border-[#E6E2D6] bg-[#FBFAF6] px-4 py-4 space-y-2 animate-fade-up">
             <Link
               to="/order"
               onClick={() => setMobileMenuOpen(false)}
