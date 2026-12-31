@@ -15,6 +15,7 @@ import { MiraiArrowheads } from '../components/MiraiLogo';
 import { useMirai } from '../store/MiraiContext';
 import { CustomiseModal } from '../components/CustomiseModal';
 import { CartDrawer } from '../components/CartDrawer';
+import { MobileOrderView } from '../components/MobileOrderView';
 import type { Product, ProductCategory } from '../types';
 
 export const OrderPage: React.FC = () => {
@@ -45,7 +46,12 @@ export const OrderPage: React.FC = () => {
   }, [state.products, category, query]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <>
+      {/* Mobile-only abCoffee-inspired Menu / Order app screen */}
+      <MobileOrderView />
+
+      {/* Desktop order page (unchanged) */}
+      <div className="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
       {/* Interactive Workplace Kiosk Switcher */}
       <section className="rounded-3xl overflow-hidden border border-[#E6E2D6] bg-white shadow-[0_10px_30px_rgba(26,25,24,0.06)] mb-7">
         {/* Top Active Kiosk Banner */}
@@ -412,6 +418,7 @@ export const OrderPage: React.FC = () => {
 
       <CustomiseModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
-    </div>
+      </div>
+    </>
   );
 };

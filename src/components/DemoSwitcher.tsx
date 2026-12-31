@@ -29,7 +29,7 @@ export const DemoSwitcher: React.FC = () => {
   ).length;
 
   return (
-    <div className="fixed bottom-20 md:bottom-5 right-3 md:right-5 z-50 flex flex-col items-end gap-2">
+    <div className="fixed bottom-[140px] md:bottom-5 right-3 md:right-5 z-50 flex flex-col items-end gap-2">
       {expanded && (
         <div className="bg-[#1A1918] text-[#FBFAF6] rounded-2xl p-2 shadow-2xl border border-white/10 w-56 animate-fade-up">
           <div className="px-2.5 py-1.5 flex items-center justify-between border-b border-white/10 mb-1.5">

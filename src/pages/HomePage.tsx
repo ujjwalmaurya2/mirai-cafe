@@ -18,6 +18,7 @@ import { useMirai } from '../store/MiraiContext';
 import { FEEDBACK_HIGHLIGHTS } from '../data/seedData';
 import { MiraiArrowheads } from '../components/MiraiLogo';
 import { CustomiseModal } from '../components/CustomiseModal';
+import { MobileAppHome } from '../components/MobileAppHome';
 import type { Product } from '../types';
 
 type MenuTab = 'featured' | 'chilled' | 'hot' | 'bakes';
@@ -56,6 +57,11 @@ export const HomePage: React.FC = () => {
 
   return (
     <div>
+      {/* Mobile-only abCoffee-inspired app Home */}
+      <MobileAppHome />
+
+      {/* Desktop website (unchanged) */}
+      <div className="hidden md:block">
       {/* ── HERO SECTION ── */}
       <section className="relative bg-[#3656A1] text-[#FBFAF6] overflow-hidden">
         {/* Official double arrowhead motif backdrop */}
@@ -566,6 +572,8 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      </div>
 
       <CustomiseModal
         product={selectedProduct}
