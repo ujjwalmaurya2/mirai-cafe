@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cobalt: #3656A1;
+  --color-cobalt-dark: #2A4482;
+  --color-cobalt-soft: #EBF0F9;
+  --color-milk: #FBFAF6;
+  --color-oat: #F1E6AD;
+  --color-oat-deep: #E0D28B;
+  --color-oat-soft: #F7F1D4;
+  --color-espresso: #1A1918;
+  --color-espresso-muted: #5C5852;
+  --color-line: #E6E2D6;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-milk);
+    color: var(--color-espresso);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Crisp focus rings for accessibility */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Branded Mirai Cafe scrollbar (Blue thumb + Toasted Oat track) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #3656A1 #F1E6AD;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F1E6AD;
+}
+::-webkit-scrollbar-thumb {
+  background: #3656A1;
+  border-radius: 999px;
+  border: 2px solid #F1E6AD;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2A4482;
+}
+::-webkit-scrollbar-corner {
+  background: #F1E6AD;
+}
+
+@keyframes miraiFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: miraiFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes miraiPulseRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(54, 86, 161, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(54, 86, 161, 0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: miraiPulseRing 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-pulse-ring {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Apple-style frosted liquid glass navigation */
+.mirai-glass-nav {
+  background: rgba(251, 250, 246, 0.5);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 8px 30px rgba(26, 25, 24, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(26, 25, 24, 0.05);
+}
+
+.mirai-glass-bottom {
+  background: rgba(251, 250, 246, 0.58);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 -6px 24px rgba(26, 25, 24, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
