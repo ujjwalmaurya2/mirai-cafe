@@ -1,0 +1,26 @@
+{
+  "name": "Mirai Cafe — Digital Coffee Ordering",
+  "short_name": "Mirai Cafe",
+  "description": "Freshly brewed workplace coffee, made to order and ready when you are. Skip the queue at your office Mirai Cafe kiosk.",
+  "start_url": "./#/order",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#3656A1",
+  "background_color": "#FBFAF6",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["food", "lifestyle", "productivity"]
+}
